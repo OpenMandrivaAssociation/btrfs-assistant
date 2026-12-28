@@ -1,6 +1,6 @@
 Summary:		GUI management tool to make managing a Btrfs filesystem easier
 Name:	btrfs-assistant
-Version:		3.0.0
+Version:		3.1.0
 Release:		1
 License:		GPLv3+
 Group:	System/Monitoring
@@ -48,7 +48,8 @@ easier.
 %license LICENSE
 %doc changelog README.md
 %{_bindir}/%{name}
-%{_libexecdir}/%{name}
+%dir %{_libexecdir}/%{name}
+%{_libexecdir}/%{name}/btrfs-assistant-helper
 %{_unitdir}/%{name}-helper.service
 %{_datadir}/dbus-1/system-services/org.btrfsassistant.Helper1.service
 %{_datadir}/dbus-1/system.d/org.btrfsassistant.Helper1.conf
@@ -57,6 +58,7 @@ easier.
 %{_datadir}/applications/%{name}.desktop
 %{_datadir}/icons/hicolor/scalable/apps/%{name}.svg
 %{_datadir}/%{name}
+%{_datadir}/%{name}/translations/*.qm
 %config(noreplace) %{_sysconfdir}/%{name}.conf
 
 #-----------------------------------------------------------------------------
@@ -66,6 +68,9 @@ easier.
 
 # Fix config path for btrfsmaintenance
 sed -i 's|^bm_config =.*|bm_config = %{_sysconfdir}/sysconfig/btrfsmaintenance|' src/btrfs-assistant.conf
+# The 3.1.0 tag still reports 1.5 in the about string.
+sed -i 's/VERSION 1\.5 LANGUAGES/VERSION %{version} LANGUAGES/' CMakeLists.txt
+sed -i 's/VERSION=\\"1\.5\\"/VERSION=\\"%{version}\\"/' src/CMakeLists.txt
 
 
 %build
