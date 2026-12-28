@@ -58,7 +58,6 @@ easier.
 %{_datadir}/applications/%{name}.desktop
 %{_datadir}/icons/hicolor/scalable/apps/%{name}.svg
 %{_datadir}/%{name}
-%{_datadir}/%{name}/translations/*.qm
 %config(noreplace) %{_sysconfdir}/%{name}.conf
 
 #-----------------------------------------------------------------------------
